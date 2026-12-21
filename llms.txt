@@ -1,0 +1,31 @@
+# Altitude 830 — Saint-Lary-Soulan
+
+> Studio pour quatre voyageurs à Saint-Lary-Soulan, dans les Hautes-Pyrénées, en France.
+
+## Le logement
+
+Le séjour comprend un canapé-lit BZ de 160 cm et la cabine deux lits superposés de 90 × 190 cm. La cuisine dispose de deux feux à induction, d’un four à micro-ondes et d’une cafetière Senseo. Le studio dispose aussi d’une douche, d’un lave-linge et d’une télévision. Enregistrement 65388001387HJ.
+
+La galerie présente cinq photos de l’appartement. Les paysages sont des illustrations. Le service de réservation confirme les disponibilités et les tarifs pour les dates choisies.
+
+## Autour de Saint-Lary-Soulan
+
+Un parking extérieur gratuit est disponible sur place. En hiver, une navette s’arrête près de l’appartement pour rejoindre les remontées mécaniques. Le car liO 963 relie la gare de Lannemezan au village.
+
+Le guide des sorties distingue le trajet aller depuis le studio des distances, durées et dénivelés sur place. Les périodes sont indicatives. Les conditions de montagne, les routes et les ouvertures sont à vérifier auprès des sources locales.
+
+- [Skier à Saint-Lary depuis le village](ski-saint-lary-soulan/index.html)
+- [Les lacs du Néouvielle depuis Saint-Lary](lacs-neouvielle/index.html)
+- [Randonnées et activités à Saint-Lary-Soulan](activites-randonnees-saint-lary-soulan/index.html)
+- [Skiing from Saint-Lary village](en/skiing-saint-lary-soulan/index.html)
+- [The Néouvielle lakes from Saint-Lary](en/neouvielle-lakes/index.html)
+- [Hikes and activities in Saint-Lary-Soulan](en/hikes-activities-saint-lary-soulan/index.html)
+- [Esquiar desde el pueblo de Saint-Lary](es/esqui-saint-lary-soulan/index.html)
+- [Los lagos de Néouvielle desde Saint-Lary](es/lagos-neouvielle/index.html)
+- [Senderismo y actividades en Saint-Lary-Soulan](es/senderismo-actividades-saint-lary-soulan/index.html)
+
+## Pages officielles
+
+- [Français](index.html)
+- [English](en/index.html)
+- [Español](es/index.html)
