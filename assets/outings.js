@@ -25,11 +25,9 @@
     grid.append(...sorted.map(card => card.element));
   }
 
-  // Keep the selected outing when changing language or following a shared link.
-  const languages = [...document.querySelectorAll('.languages a')];
+  // Reveal the linked outing even if a prior filter would have hidden it.
   function followLink() {
     const target = cards.find(card => '#' + card.element.id === location.hash);
-    for (const link of languages) link.hash = target ? location.hash : '';
     if (!target) return;
     if (target.element.hidden) filter('all');
     target.element.scrollIntoView({ block: 'start', behavior: 'instant' });

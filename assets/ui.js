@@ -13,12 +13,30 @@
     nav.addEventListener('click', (event) => {
       if (event.target.closest('a')) setOpen(false);
     });
+    document.addEventListener('click', (event) => {
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+    });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && nav.classList.contains('is-open') && !document.querySelector('dialog[open]')) {
         setOpen(false);
         toggle.focus();
       }
     });
+  }
+
+  function setupLanguages() {
+    const links = document.querySelectorAll('.languages a[lang], .directory-langs a[lang]');
+    function sync() {
+      // Only carry real content anchors, never modal or cookie controls.
+      const target = document.getElementById(location.hash.slice(1));
+      const anchor = target?.closest('main,footer') ? location.hash : '';
+      for (const link of links) link.hash = anchor;
+    }
+    window.addEventListener('hashchange', sync);
+    window.addEventListener('pageshow', sync);
+    // Filtering may replace the active outing with #filtres via replaceState.
+    document.getElementById('filtres')?.addEventListener('click', sync);
+    sync();
   }
 
   function setupGallery() {
@@ -106,7 +124,14 @@
   }
 
   function init() {
+    // A folder opened directly from the extracted ZIP has no HTTP directory index.
+    if (location.protocol === 'file:') {
+      for (const link of document.querySelectorAll('a[href]')) {
+        if (link.protocol === 'file:' && link.pathname.endsWith('/')) link.pathname += 'index.html';
+      }
+    }
     setupMenu();
+    setupLanguages();
     setupGallery();
     setupDates();
   }

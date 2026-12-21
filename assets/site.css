@@ -28,8 +28,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 }
 [hidden] { display: none !important; }
 .icon { width: 1.4em; height: 1.4em; flex: none; }
-.skip { position: fixed; top: .5rem; left: .5rem; transform: translateY(-160%); z-index: 20; padding: .8rem 1rem; background: white; }
-.skip:focus { transform: none; }
+.skip { position: fixed; top: .5rem; left: .5rem; opacity: 0; pointer-events: none; z-index: 20; padding: .8rem 1rem; background: white; }
+.skip:focus { opacity: 1; pointer-events: auto; }
 .stroke { display: block; width: clamp(42px, 4.65vw, 78px); height: 3px; background: var(--orange); }
 .hero { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: clamp(450px, 44.2vw, 792px); color: white; background: #193849; }
 .panorama, .panorama img, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; object-fit: cover; }

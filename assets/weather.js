@@ -40,7 +40,7 @@
   }
 
   const timeZone = 'Europe/Paris';
-  const village = { latitude: 42.817, longitude: 0.322, elevation: 830 };
+  const village = { latitude: Number(root.dataset.lat), longitude: Number(root.dataset.lon), elevation: 830 };
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
   const weekday = new Intl.DateTimeFormat(lang, { timeZone, weekday: 'long' });
   const fallback = root.querySelector('.weather-fallback');
