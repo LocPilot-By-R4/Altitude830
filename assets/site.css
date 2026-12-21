@@ -157,12 +157,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .access-card h2 .icon:first-child { color: #b7450c; }
 .access-card header p { font-size: clamp(.92rem, 1.25vw, 1.05rem); line-height: 1.45; color: #435d6b; margin-top: 8px; }
 .access-card iframe { border: 0; width: 100%; display: block; }
-.local-map { width: 100%; border-radius: 16px; overflow: hidden; background: #e1efec; position: relative; aspect-ratio: 1000 / 552; }
-.local-map a, .local-map img, .local-map iframe { display: block; width: 100%; height: 100%; }
-.local-map a:focus-visible { outline-offset: -5px; }
-.local-map img { object-fit: cover; }
-.local-map:has(iframe:not([hidden])) { min-height: 268px; }
-.access-actions, .map-credit { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; }
+.access-actions { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; }
 .access-actions { margin-top: 16px; }
 .access-actions > * {
   display: inline-flex; gap: .45em; justify-content: center; align-items: center;
@@ -171,14 +166,12 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 }
 .access-actions .directions { color: white; background: #b9430b; border-color: #b9430b; }
 .access-actions > *:hover { color: white; background: var(--deep); border-color: var(--deep); }
-.map-credit { margin-top: 10px; justify-content: space-between; }
-.map-credit small { font-size: .72rem; color: #506975; }
-.map-credit a, .weather-actions a, .weather-alternative {
+.weather-actions a, .weather-alternative {
   display: inline-flex; align-items: center; gap: .5em; color: #155967; font-weight: 650;
   font-size: .94rem; min-height: 32px; text-decoration: underline; text-underline-offset: .22em;
 }
-.map-credit a:hover, .weather-actions a:hover, .weather-alternative:hover { color: #973b0b; }
-.map-credit .icon, .weather-actions .icon, .weather-alternative .icon { width: 1.12em; height: 1.12em; transform: rotate(-40deg); }
+.weather-actions a:hover, .weather-alternative:hover { color: #973b0b; }
+.weather-actions .icon, .weather-alternative .icon { width: 1.12em; height: 1.12em; transform: rotate(-40deg); }
 .village-weather { background: #eaf4f5; border-radius: 16px; overflow: hidden; min-height: 241px; display: grid; align-items: center; }
 .weather-fallback { padding: 20px; text-align: center; }
 .weather-fallback p { margin-bottom: 8px; }
@@ -212,9 +205,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
   .weather-now { padding: 16px 5%; }
   .access-actions { gap: 8px; }
   .access-actions > * { flex: 1 1 auto; font-size: .88rem; padding: .6em .8em; }
-  .map-credit { gap: 0 8px; }
-  .map-credit small { font-size: .66rem; }
-  .map-credit a { font-size: .84rem; }
 }
 .footer { background: linear-gradient(115deg,#022436,#032132 70%,#072635); color: white; }
 .footer-grid { width: min(91%,1140px); margin: auto; display: grid; grid-template-columns: 1fr 1.35fr .85fr; gap: 2vw; padding: 2vw 0 .8vw; align-items: stretch; }

@@ -1,88 +1,134 @@
 (() => {
   'use strict';
-  const banner = document.getElementById('cookie-banner');
-  if (!banner) return;
-  const key = 'altitude830-maps-v1';
-  const lifetime = 180 * 24 * 60 * 60 * 1000;
-  const status = banner.querySelector('.cookie-status');
+  const notice = document.getElementById('cookie-banner');
+  const panel = document.getElementById('site-preferences');
+  if (!notice || !panel) return;
   const triggers = document.querySelectorAll('[data-cookies]');
-  const frame = document.querySelector('iframe[data-map-src]');
-  const plan = document.querySelector('.local-map a');
-  const hint = document.querySelector('.map-status');
-  const credit = document.querySelector('[data-local-credit]');
-  const reject = document.getElementById('cookie-reject');
-  const accept = document.getElementById('cookie-accept');
-  let choice, opener, memory;
+  const key = 'altitude-830-cookie-choice';
+  const id = String(window.ALTITUDE_GA4_ID || '').trim();
+  const configured = /^G-[A-Z0-9]{6,16}$/.test(id);
+  const detail = panel.querySelector('[data-audience-detail]');
+  let opener = null;
+  let memory;
+  let allowed = false;
+  let initialized = false;
+
+  // A decision for an earlier feature is never consent to analytics.
+  try {
+    localStorage.removeItem('altitude830-guide-v1');
+    localStorage.removeItem('altitude830-maps-v1');
+  } catch { /* Storage is optional. */ }
 
   function read() {
-    let value;
+    if (memory !== undefined) return memory;
     try {
-      value = memory || JSON.parse(localStorage.getItem(key));
-      if (typeof value?.maps === 'boolean' && Number.isFinite(value.expires)
-          && value.expires > Date.now() && value.expires <= Date.now() + lifetime) return value;
-      if (value) localStorage.removeItem(key);
-    } catch { /* Storage is optional. Only keep the choice on this page. */ }
-    memory = undefined;
+      const value = localStorage.getItem(key);
+      if (value === 'accepted' || value === 'rejected') return value;
+    } catch { /* Use the current page only. */ }
     return null;
   }
 
-  function showBanner(open) {
-    banner.hidden = !open;
-    status.hidden = !choice;
-    if (choice) status.textContent = choice.maps ? status.dataset.on : status.dataset.off;
-    for (const trigger of triggers) trigger.setAttribute('aria-expanded', String(open));
-  }
-
-  function update() {
-    choice = read();
-    showBanner(!choice);
-    if (!frame) return;
-    const enabled = choice?.maps === true;
-    if (enabled && !frame.hasAttribute('src')) frame.src = frame.dataset.mapSrc;
-    if (!enabled) frame.removeAttribute('src');
-    frame.hidden = !enabled;
-    plan.hidden = enabled;
-    credit.hidden = enabled;
-    hint.hidden = enabled;
-  }
-
-  function decide(maps) {
-    const next = { maps, expires: Date.now() + lifetime };
+  function store(value) {
     try {
-      localStorage.setItem(key, JSON.stringify(next));
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
       memory = undefined;
-    } catch { memory = next; }
-    update();
-    if (opener) {
-      const focus = opener.closest('[hidden]') ? document.querySelector('.directions') : opener;
-      focus?.focus({ preventScroll: true });
-      opener = undefined;
+    } catch { memory = value; }
+  }
+
+  function gtag() { window.dataLayer.push(arguments); }
+  const consent = enable => ({
+    analytics_storage: enable ? 'granted' : 'denied',
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+  });
+  const prefix = 'altitude830';
+  if (configured) {
+    detail.textContent = detail.dataset.active;
+    window.dataLayer = window.dataLayer || [];
+    window['ga-disable-' + id] = true;
+    gtag('consent', 'default', consent(false));
+  }
+
+  function applyAnalytics(enable) {
+    if (!configured || enable === allowed) return;
+    allowed = enable;
+    window['ga-disable-' + id] = !enable;
+    gtag('consent', 'update', consent(enable));
+    if (!enable) {
+      // Only clear this property's host-only cookies, including on shared hosts.
+      try {
+        for (const pair of document.cookie.split(';')) {
+          const name = pair.split('=')[0].trim();
+          if (name.startsWith(prefix + '_ga')) document.cookie = name + '=; Path=/; Max-Age=0; SameSite=Lax';
+        }
+      } catch { /* The browser may already block cookies. */ }
+      return;
+    }
+    if (initialized) return;
+    initialized = true;
+    gtag('js', new Date());
+    gtag('config', id, {
+      cookie_prefix: prefix, cookie_domain: 'none', cookie_path: '/',
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+    });
+    const loader = document.createElement('script');
+    loader.async = true;
+    loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.append(loader);
+  }
+
+  function sync() {
+    const choice = read();
+    notice.hidden = Boolean(choice) || panel.open;
+    for (const button of triggers) button.setAttribute('aria-expanded', String(panel.open));
+    applyAnalytics(choice === 'accepted');
+  }
+
+  function openSettings(button) {
+    opener = button;
+    // Reopen the choice with analytics off, as on the other LocPilot sites.
+    store(null);
+    if (!panel.open) {
+      if (typeof panel.showModal === 'function') panel.showModal();
+      else panel.setAttribute('open', '');
+    }
+    sync();
+    panel.scrollTop = 0;
+    panel.querySelector('.dismiss').focus({ preventScroll: true });
+  }
+  function restore() {
+    sync();
+    opener?.focus({ preventScroll: true });
+    opener = null;
+  }
+  function closeSettings() {
+    if (typeof panel.close === 'function') panel.close();
+    else {
+      panel.removeAttribute('open');
+      restore();
     }
   }
 
-  for (const trigger of triggers) {
-    trigger.hidden = false;
-    trigger.addEventListener('click', () => {
-      opener = trigger;
-      showBanner(true);
-      reject.focus({ preventScroll: true });
+  for (const button of triggers) {
+    button.addEventListener('click', () => openSettings(button));
+    button.hidden = false;
+  }
+  panel.addEventListener('close', restore);
+  panel.querySelector('.dismiss').addEventListener('click', closeSettings);
+  panel.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.close) closeSettings();
+  });
+  for (const button of document.querySelectorAll('[data-decision]')) {
+    button.addEventListener('click', () => {
+      store(button.dataset.decision === 'yes' ? 'accepted' : 'rejected');
+      if (panel.open) closeSettings();
+      sync();
     });
   }
-  accept.addEventListener('click', () => decide(true));
-  reject.addEventListener('click', () => decide(false));
-  banner.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && choice) {
-      showBanner(false);
-      opener?.focus({ preventScroll: true });
-      opener = undefined;
-    }
-  });
   window.addEventListener('storage', event => {
-    if (event.key === key || event.key === null) { memory = undefined; update(); }
+    if (event.key === key || event.key === null) { memory = undefined; sync(); }
   });
-  window.addEventListener('pageshow', event => { if (event.persisted) update(); });
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && choice?.expires <= Date.now()) update();
-  });
-  update();
+  window.addEventListener('pageshow', event => { if (event.persisted) sync(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+  sync();
 })();

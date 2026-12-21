@@ -35,10 +35,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"../../index.html#website","url":"../../index.html","name":"Altitude 830","inLanguage":["fr","en","es"]},{"@type":"WebPage","@id":"../../en/skiing-saint-lary-soulan/index.html#webpage","url":"../../en/skiing-saint-lary-soulan/index.html","name":"Skiing from Saint-Lary-Soulan village | Altitude 830","description":"Plan a ski day for four from Saint-Lary-Soulan village. Find the free shuttle, beginner slopes at Pla d’Adet and a meeting spot for lunch.","inLanguage":"en","isPartOf":{"@id":"../../index.html#website"},"breadcrumb":{"@id":"../../en/skiing-saint-lary-soulan/index.html#breadcrumb"},"image":"../../media/ski.webp","citation":["https://www.saintlary.com/winter/practical-info/getting-around/free-shuttles-to-the-village-and-resort/","https://www.saintlary.com/winter/to-do-on-site/glide/ski-area/all-sliding-areas/","https://www.saintlary.com/winter/practical-info/snow-info/"]},{"@type":"BreadcrumbList","@id":"../../en/skiing-saint-lary-soulan/index.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Altitude 830","item":"../../en/index.html"},{"@type":"ListItem","position":2,"name":"Skiing in Saint-Lary","item":"../../en/skiing-saint-lary-soulan/index.html"}]}]}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css">
-<link rel="stylesheet" href="../../assets/shared.css">
+<link rel="stylesheet" href="../../assets/site.css?v=103">
+<link rel="stylesheet" href="../../assets/shared.css?v=104">
 <script defer src="../../assets/ui.js"></script>
-<script defer src="../../assets/cookies.js"></script>
+<script defer src="../../assets/config.js?v=104"></script>
+<script defer src="../../assets/cookies.js?v=104"></script>
 <noscript><style>.booking-form,.menu-toggle{display:none!important}.booking noscript p{padding:1em}.booking noscript a{text-decoration:underline}@media(max-width:760px){.masthead{flex-wrap:wrap}.primary-nav{display:flex;position:static;order:3;flex-wrap:wrap;width:100%;margin:0}.languages{margin-left:auto}}</style></noscript>
 <link rel="stylesheet" href="../../assets/guide.css">
 
@@ -131,7 +132,7 @@
     <div class="directory-column"><h2>Local guide</h2><a href="../../en/hikes-activities-saint-lary-soulan/index.html">Things to do</a><a href="../../en/skiing-saint-lary-soulan/index.html">Ski in Saint-Lary</a><a href="../../en/neouvielle-lakes/index.html">Explore Néouvielle</a><a href="../../en/index.html#acces">Location and directions</a><a href="../../en/index.html#meteo">Weather in Saint-Lary-Soulan</a><a href="../../en/index.html#faq">FAQ</a></div>
     <div class="directory-column"><h2>Practical information</h2>
       <a href="../../en/legal/legal-notice/index.html">Legal notice</a><a href="../../en/legal/privacy-policy/index.html">Privacy policy</a><a href="../../en/legal/cookie-policy/index.html">Cookie policy</a><a href="../../en/legal/booking-conditions/index.html">Booking conditions</a>
-      <button type="button" class="footer-cookie-trigger" data-cookies aria-controls="cookie-banner" hidden>Manage cookies</button>
+      <button type="button" class="footer-cookie-trigger" data-cookies aria-controls="site-preferences" aria-haspopup="dialog" hidden>Manage cookies</button>
     </div>
   </nav>
   <div class="directory-credit">
@@ -140,17 +141,26 @@
   </div></footer>
 <section class="cookie-banner" hidden id="cookie-banner" aria-labelledby="cookie-title" aria-describedby="cookie-text">
   <div class="cookie-card">
-    <h2 id="cookie-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="icon" aria-hidden="true"><path d="M21.5 12a9.5 9.5 0 1 1-10-9.5A5.2 5.2 0 0 0 16.8 8a4.85 4.85 0 0 0 4.7 4Z"/><circle cx="7.5" cy="10" r=".7"/><circle cx="12" cy="15.5" r=".7"/><circle cx="15.5" cy="12.5" r=".6"/></svg>Cookies and interactive map</h2>
-    <p id="cookie-text">With your permission, Google Maps shows the studio on an interactive map and may set cookies. If you decline, you can still use the local map and directions links.</p>
-    <p class="cookie-status" hidden data-off="Google Maps is off." data-on="Google Maps is on."></p>
-    <div class="cookie-controls">
-      <div class="cookie-links"><a href="../../en/legal/cookie-policy/index.html">Cookie policy</a><a href="../../en/legal/privacy-policy/index.html">Privacy</a></div>
-      <div class="cookie-actions">
-        <button id="cookie-reject" type="button">Decline</button>
-        <button id="cookie-accept" type="button">Accept</button>
-      </div>
-    </div>
+    <h2 id="cookie-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="icon" aria-hidden="true"><path d="M21.5 12a9.5 9.5 0 1 1-10-9.5A5.2 5.2 0 0 0 16.8 8a4.85 4.85 0 0 0 4.7 4Z"/><circle cx="7.5" cy="10" r=".7"/><circle cx="12" cy="15.5" r=".7"/><circle cx="15.5" cy="12.5" r=".6"/></svg>Cookies</h2>
+    <p id="cookie-text">This site uses essential cookies and, with your consent, analytics cookies.</p>
+    <div class="cookie-controls"><div class="cookie-links"><a href="../../en/legal/cookie-policy/index.html">Cookie policy</a><a href="../../en/legal/privacy-policy/index.html">Privacy</a></div> <div class="cookie-actions">
+      <button id="cookie-reject" data-decision="no" type="button">Decline</button>
+      <button id="cookie-accept" data-decision="yes" type="button">Accept</button>
+    </div></div>
   </div>
 </section>
+<dialog id="site-preferences" aria-labelledby="preference-title" aria-describedby="preference-caption">
+  <header>
+    <h2 id="preference-title">Manage cookies</h2>
+    <button class="dismiss" type="button" aria-label="Close" autofocus><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+  </header>
+  <p id="preference-caption">This site uses essential cookies and, with your consent, analytics cookies.</p>
+  <p data-audience-detail data-active="With your permission, Google Analytics measures visits and page views to help improve this site.">Analytics is currently inactive. This browser will remember your choice.</p>
+  <div class="cookie-links"><a href="../../en/legal/cookie-policy/index.html">Cookie policy</a><a href="../../en/legal/privacy-policy/index.html">Privacy</a></div>
+  <div class="cookie-actions">
+      <button id="preference-reject" data-decision="no" type="button">Decline</button>
+      <button id="preference-accept" data-decision="yes" type="button">Accept</button>
+    </div>
+</dialog>
 </body>
 </html>

@@ -35,13 +35,13 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"index.html#website","url":"index.html","name":"Altitude 830","inLanguage":["fr","en","es"]},{"@type":"WebPage","@id":"index.html#webpage","url":"index.html","name":"Altitude 830 | Location de studio pour 4 à Saint-Lary-Soulan","description":"Découvrez Altitude 830, un studio pour 4 près du centre de Saint-Lary-Soulan, avec parking gratuit, lits superposés et navette de ski à proximité.","inLanguage":"fr","isPartOf":{"@id":"index.html#website"},"mainEntity":{"@id":"index.html#lodging"},"primaryImageOfPage":{"@type":"ImageObject","contentUrl":"media/salon.avif","caption":"Le canapé-lit rouge du studio Altitude 830 à Saint-Lary-Soulan"}},{"@type":"VacationRental","@id":"index.html#lodging","name":"Altitude 830","url":"index.html","description":"Découvrez Altitude 830, un studio pour 4 près du centre de Saint-Lary-Soulan, avec parking gratuit, lits superposés et navette de ski à proximité.","identifier":"65388001387HJ","additionalType":"Apartment","image":["media/salon.avif","media/cuisine.avif","media/chambre.avif","media/douche.avif","media/laverie.avif"],"hasMap":"https://www.google.com/maps/search/?api=1&query=42.814173%2C0.321089","geo":{"@type":"GeoCoordinates","latitude":42.814173,"longitude":0.321089},"address":{"@type":"PostalAddress","streetAddress":"8 rue de Couderes","addressLocality":"Saint-Lary-Soulan","postalCode":"65170","addressRegion":"Occitanie","addressCountry":"FR"},"containsPlace":{"@type":"Accommodation","additionalType":"EntirePlace","occupancy":{"@type":"QuantitativeValue","value":4,"maxValue":4},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"kitchen","value":true},{"@type":"LocationFeatureSpecification","name":"microwave","value":true},{"@type":"LocationFeatureSpecification","name":"tv","value":true},{"@type":"LocationFeatureSpecification","name":"washerDryer","value":true},{"@type":"LocationFeatureSpecification","name":"parkingType","value":"Free"},{"@type":"LocationFeatureSpecification","name":"licenseNum","value":"65388001387HJ"}]}},{"@type":"FAQPage","@id":"index.html#faq","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"L’appartement est-il adapté à 4 voyageurs ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le séjour dispose d’un canapé-lit BZ de 160 cm et la cabine de deux lits superposés de 90 × 190 cm."}},{"@type":"Question","name":"Quels équipements sont inclus ?","acceptedAnswer":{"@type":"Answer","text":"La kitchenette comprend deux feux à induction, un micro-ondes et une cafetière Senseo. Le studio dispose aussi d’une télévision, d’une douche et d’un lave-linge."}},{"@type":"Question","name":"Le stationnement est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, le parking extérieur est gratuit. Vous pouvez y laisser votre voiture et rejoindre le centre de Saint-Lary-Soulan à pied."}},{"@type":"Question","name":"Comment rejoindre les pistes de ski ?","acceptedAnswer":{"@type":"Answer","text":"En hiver, un arrêt de navette se trouve à proximité du studio. Les navettes gratuites du village desservent le téléphérique et la télécabine. Consultez les horaires pour vos dates de séjour."}},{"@type":"Question","name":"Comment connaître le prix du séjour ?","acceptedAnswer":{"@type":"Answer","text":"Indiquez vos dates et le nombre de voyageurs, puis ouvrez le service de réservation. Vous pourrez y consulter le prix du séjour, les disponibilités et les conditions avant de réserver."}}]},{"@type":"ItemList","@id":"index.html#activites","name":"Activités autour de Saint-Lary-Soulan","itemListElement":[{"@type":"ListItem","position":1,"name":"Skier à Saint-Lary","url":"ski-saint-lary-soulan/index.html"},{"@type":"ListItem","position":2,"name":"Explorer le Néouvielle","url":"lacs-neouvielle/index.html"},{"@type":"ListItem","position":3,"name":"Sensoria Rio","url":"https://www.saintlary.com/hiver/destination/une-station-bien-etre/sensoria-rio/"},{"@type":"ListItem","position":4,"name":"Villages & patrimoine","url":"https://www.saintlary.com/ete/destination-saint-lary/saint-lary-soulan/patrimoine-et-villages-de-nos-vallees/"},{"@type":"ListItem","position":5,"name":"Balades, randonnées et activités à proximité","url":"activites-randonnees-saint-lary-soulan/index.html"}]}]}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/shared.css">
+<link rel="stylesheet" href="assets/site.css?v=103">
+<link rel="stylesheet" href="assets/shared.css?v=104">
 <script defer src="assets/ui.js"></script>
-<script defer src="assets/cookies.js"></script>
+<script defer src="assets/config.js?v=104"></script>
+<script defer src="assets/cookies.js?v=104"></script>
 <noscript><style>.booking-form,.menu-toggle{display:none!important}.booking noscript p{padding:1em}.booking noscript a{text-decoration:underline}@media(max-width:760px){.masthead{flex-wrap:wrap}.primary-nav{display:flex;position:static;order:3;flex-wrap:wrap;width:100%;margin:0}.languages{margin-left:auto}}</style></noscript>
 <link rel="stylesheet" href="assets/stay.css">
-<script defer src="assets/config.js"></script>
 <script defer src="assets/weather.js"></script>
 <script defer src="assets/booking.js"></script>
 </head>
@@ -173,20 +173,13 @@
         <h2><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Localisation et itinéraire</h2>
         <p>8 rue de Couderes, 65170 Saint-Lary-Soulan</p>
       </header>
-      <div class="local-map" id="studio-map">
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=42.814173%2C0.321089" aria-label="Voir Altitude 830 sur Google Maps" target="_blank" rel="noopener noreferrer">
-          <img src="media/plan-altitude-830.svg" width="1000" height="552" alt="Voir Altitude 830 sur Google Maps" loading="lazy">
-        </a>
-        <iframe hidden loading="lazy" data-map-src="https://www.google.com/maps?q=42.814173%2C0.321089&amp;hl=fr&amp;z=16&amp;output=embed" title="Voir Altitude 830 sur Google Maps" referrerpolicy="no-referrer" allowfullscreen></iframe>
-      </div>
+      <iframe class="google-map" id="studio-map" src="https://www.google.com/maps?q=42.814173%2C0.321089&amp;hl=fr&amp;z=16&amp;output=embed" title="Voir Altitude 830 sur Google Maps"
+        loading="lazy" width="600" height="355" referrerpolicy="no-referrer" credentialless allowfullscreen></iframe>
       <div class="access-actions">
         <a class="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=42.814173%2C0.321089" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" transform="rotate(45 12 12)"/><path d="M8.5 15v-4h7m-2.5-2.5 2.5 2.5-2.5 2.5"/></svg> Calculer l’itinéraire</a>
         <a class="open-map" href="https://www.google.com/maps/search/?api=1&amp;query=42.814173%2C0.321089" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a>
       </div>
-      <div class="map-credit">
-        <span class="map-status" hidden>Google Maps est désactivé. <button type="button" class="footer-cookie-trigger" data-cookies aria-controls="cookie-banner" hidden>Gérer les cookies</button></span>
-        <small data-local-credit>© IGN · BD TOPO® / BAN 2026</small>
-      </div>
+      <div class="map-settings"><button type="button" class="footer-cookie-trigger" data-cookies aria-controls="site-preferences" aria-haspopup="dialog" hidden>Gérer les cookies</button></div>
     </div>
     <div class="access-card forecast-card" id="meteo">
       <header>
@@ -250,7 +243,7 @@
     <div class="directory-column"><h2>Guide local</h2><a href="activites-randonnees-saint-lary-soulan/index.html">Activités</a><a href="ski-saint-lary-soulan/index.html">Skier à Saint-Lary</a><a href="lacs-neouvielle/index.html">Explorer le Néouvielle</a><a href="index.html#acces">Localisation et itinéraire</a><a href="index.html#meteo">Météo à Saint-Lary-Soulan</a><a href="index.html#faq">FAQ</a></div>
     <div class="directory-column"><h2>Infos pratiques</h2>
       <a href="legal/mentions-legales/index.html">Mentions légales</a><a href="legal/politique-confidentialite/index.html">Politique de confidentialité</a><a href="legal/politique-cookies/index.html">Politique de cookies</a><a href="legal/conditions-reservation/index.html">Conditions de réservation</a>
-      <button type="button" class="footer-cookie-trigger" data-cookies aria-controls="cookie-banner" hidden>Gérer les cookies</button>
+      <button type="button" class="footer-cookie-trigger" data-cookies aria-controls="site-preferences" aria-haspopup="dialog" hidden>Gérer les cookies</button>
     </div>
   </nav>
   <div class="directory-credit">
@@ -260,18 +253,27 @@
 </footer>
 <section class="cookie-banner" hidden id="cookie-banner" aria-labelledby="cookie-title" aria-describedby="cookie-text">
   <div class="cookie-card">
-    <h2 id="cookie-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="icon" aria-hidden="true"><path d="M21.5 12a9.5 9.5 0 1 1-10-9.5A5.2 5.2 0 0 0 16.8 8a4.85 4.85 0 0 0 4.7 4Z"/><circle cx="7.5" cy="10" r=".7"/><circle cx="12" cy="15.5" r=".7"/><circle cx="15.5" cy="12.5" r=".6"/></svg>Cookies et carte interactive</h2>
-    <p id="cookie-text">Avec votre accord, Google Maps affiche la carte du studio et peut déposer des cookies. Si vous refusez, vous gardez le plan local et les liens d’itinéraire.</p>
-    <p class="cookie-status" hidden data-off="Google Maps est désactivé." data-on="Google Maps est activé."></p>
-    <div class="cookie-controls">
-      <div class="cookie-links"><a href="legal/politique-cookies/index.html">Politique de cookies</a><a href="legal/politique-confidentialite/index.html">Confidentialité</a></div>
-      <div class="cookie-actions">
-        <button id="cookie-reject" type="button">Refuser</button>
-        <button id="cookie-accept" type="button">Accepter</button>
-      </div>
-    </div>
+    <h2 id="cookie-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="icon" aria-hidden="true"><path d="M21.5 12a9.5 9.5 0 1 1-10-9.5A5.2 5.2 0 0 0 16.8 8a4.85 4.85 0 0 0 4.7 4Z"/><circle cx="7.5" cy="10" r=".7"/><circle cx="12" cy="15.5" r=".7"/><circle cx="15.5" cy="12.5" r=".6"/></svg>Cookies</h2>
+    <p id="cookie-text">Ce site utilise des cookies techniques et, selon votre choix, des cookies de mesure d’audience.</p>
+    <div class="cookie-controls"><div class="cookie-links"><a href="legal/politique-cookies/index.html">Politique de cookies</a><a href="legal/politique-confidentialite/index.html">Confidentialité</a></div> <div class="cookie-actions">
+      <button id="cookie-reject" data-decision="no" type="button">Refuser</button>
+      <button id="cookie-accept" data-decision="yes" type="button">Accepter</button>
+    </div></div>
   </div>
 </section>
+<dialog id="site-preferences" aria-labelledby="preference-title" aria-describedby="preference-caption">
+  <header>
+    <h2 id="preference-title">Gérer les cookies</h2>
+    <button class="dismiss" type="button" aria-label="Fermer" autofocus><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+  </header>
+  <p id="preference-caption">Ce site utilise des cookies techniques et, selon votre choix, des cookies de mesure d’audience.</p>
+  <p data-audience-detail data-active="Avec votre accord, Google Analytics mesure les visites et les pages consultées pour améliorer le site.">La mesure d’audience est actuellement inactive. Ce navigateur conservera votre choix.</p>
+  <div class="cookie-links"><a href="legal/politique-cookies/index.html">Politique de cookies</a><a href="legal/politique-confidentialite/index.html">Confidentialité</a></div>
+  <div class="cookie-actions">
+      <button id="preference-reject" data-decision="no" type="button">Refuser</button>
+      <button id="preference-accept" data-decision="yes" type="button">Accepter</button>
+    </div>
+</dialog>
 
 <dialog id="gallery" class="gallery" aria-labelledby="gallery-title">
   <div class="gallery-inner">
