@@ -8,6 +8,8 @@
   const id = String(window.ALTITUDE_GA4_ID || '').trim();
   const configured = /^G-[A-Z0-9]{6,16}$/.test(id);
   const detail = panel.querySelector('[data-audience-detail]');
+  const nativeDialog = typeof panel.showModal === 'function' && typeof panel.close === 'function';
+  const isOpen = () => panel.hasAttribute('open');
   let opener = null;
   let memory;
   let allowed = false;
@@ -42,8 +44,11 @@
     ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
   });
   const prefix = 'altitude830';
+  for (const text of document.querySelectorAll('[data-analytics-text]')) text.hidden = !configured;
+  for (const text of document.querySelectorAll('[data-no-analytics]')) text.hidden = configured;
   if (configured) {
     detail.textContent = detail.dataset.active;
+    detail.hidden = false;
     window.dataLayer = window.dataLayer || [];
     window['ga-disable-' + id] = true;
     gtag('consent', 'default', consent(false));
@@ -79,8 +84,8 @@
 
   function sync() {
     const choice = read();
-    notice.hidden = Boolean(choice) || panel.open;
-    for (const button of triggers) button.setAttribute('aria-expanded', String(panel.open));
+    notice.hidden = Boolean(choice) || isOpen();
+    for (const button of triggers) button.setAttribute('aria-expanded', String(isOpen()));
     applyAnalytics(choice === 'accepted');
   }
 
@@ -88,8 +93,8 @@
     opener = button;
     // Reopen the choice with analytics off, as on the other LocPilot sites.
     store(null);
-    if (!panel.open) {
-      if (typeof panel.showModal === 'function') panel.showModal();
+    if (!isOpen()) {
+      if (nativeDialog) panel.showModal();
       else panel.setAttribute('open', '');
     }
     sync();
@@ -102,7 +107,7 @@
     opener = null;
   }
   function closeSettings() {
-    if (typeof panel.close === 'function') panel.close();
+    if (nativeDialog) panel.close();
     else {
       panel.removeAttribute('open');
       restore();
@@ -116,12 +121,12 @@
   panel.addEventListener('close', restore);
   panel.querySelector('.dismiss').addEventListener('click', closeSettings);
   panel.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !panel.close) closeSettings();
+    if (event.key === 'Escape' && !nativeDialog) closeSettings();
   });
   for (const button of document.querySelectorAll('[data-decision]')) {
     button.addEventListener('click', () => {
       store(button.dataset.decision === 'yes' ? 'accepted' : 'rejected');
-      if (panel.open) closeSettings();
+      if (isOpen()) closeSettings();
       sync();
     });
   }

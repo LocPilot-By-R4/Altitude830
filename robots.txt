@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://locpilot-by-r4.github.io/Altitude830/sitemap.xml

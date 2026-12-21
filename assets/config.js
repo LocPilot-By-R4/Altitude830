@@ -1,6 +1,6 @@
-// Set either Viviane's official booking URL or her Elloha project ID.
+// Optional direct booking engine. Leave empty for requests by email or phone.
 // Add query-parameter names only when the booking provider supports them.
-window.VIVIANE_BOOKING = {
+window.ALTITUDE_BOOKING = {
   url: '',
   widgetId: '',
   parameters: null,

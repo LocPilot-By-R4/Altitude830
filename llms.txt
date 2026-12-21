@@ -6,7 +6,7 @@
 
 Le séjour comprend un canapé-lit BZ de 160 cm et la cabine deux lits superposés de 90 × 190 cm. La cuisine dispose de deux feux à induction, d’un four à micro-ondes et d’une cafetière Senseo. Le studio dispose aussi d’une douche, d’un lave-linge et d’une télévision. Enregistrement 65388001387HJ.
 
-La galerie présente cinq photos de l’appartement. Les paysages sont des illustrations. Le service de réservation confirme les disponibilités et les tarifs pour les dates choisies.
+La galerie présente cinq photos de l’appartement. Les paysages sont des illustrations. Pour les disponibilités, les tarifs et les réservations directes, contacter Jonathan Palacios chez LocPilot par téléphone au +33 7 84 29 82 02 ou par courriel à contact@locpilotbyr4.fr.
 
 ## Autour de Saint-Lary-Soulan
 
@@ -14,18 +14,18 @@ Un parking extérieur gratuit est disponible sur place. En hiver, une navette s�
 
 Le guide des sorties distingue le trajet aller depuis le studio des distances, durées et dénivelés sur place. Les périodes sont indicatives. Les conditions de montagne, les routes et les ouvertures sont à vérifier auprès des sources locales.
 
-- [Skier à Saint-Lary depuis le village](ski-saint-lary-soulan/index.html)
-- [Les lacs du Néouvielle depuis Saint-Lary](lacs-neouvielle/index.html)
-- [Randonnées et activités à Saint-Lary-Soulan](activites-randonnees-saint-lary-soulan/index.html)
-- [Skiing from Saint-Lary village](en/skiing-saint-lary-soulan/index.html)
-- [The Néouvielle lakes from Saint-Lary](en/neouvielle-lakes/index.html)
-- [Hikes and activities in Saint-Lary-Soulan](en/hikes-activities-saint-lary-soulan/index.html)
-- [Esquiar desde el pueblo de Saint-Lary](es/esqui-saint-lary-soulan/index.html)
-- [Los lagos de Néouvielle desde Saint-Lary](es/lagos-neouvielle/index.html)
-- [Senderismo y actividades en Saint-Lary-Soulan](es/senderismo-actividades-saint-lary-soulan/index.html)
+- [Skier à Saint-Lary depuis le village](https://locpilot-by-r4.github.io/Altitude830/ski-saint-lary-soulan/)
+- [Les lacs du Néouvielle depuis Saint-Lary](https://locpilot-by-r4.github.io/Altitude830/lacs-neouvielle/)
+- [Randonnées et activités à Saint-Lary-Soulan](https://locpilot-by-r4.github.io/Altitude830/activites-randonnees-saint-lary-soulan/)
+- [Skiing from Saint-Lary village](https://locpilot-by-r4.github.io/Altitude830/en/skiing-saint-lary-soulan/)
+- [The Néouvielle lakes from Saint-Lary](https://locpilot-by-r4.github.io/Altitude830/en/neouvielle-lakes/)
+- [Hikes and activities in Saint-Lary-Soulan](https://locpilot-by-r4.github.io/Altitude830/en/hikes-activities-saint-lary-soulan/)
+- [Esquiar desde el pueblo de Saint-Lary](https://locpilot-by-r4.github.io/Altitude830/es/esqui-saint-lary-soulan/)
+- [Los lagos de Néouvielle desde Saint-Lary](https://locpilot-by-r4.github.io/Altitude830/es/lagos-neouvielle/)
+- [Senderismo y actividades en Saint-Lary-Soulan](https://locpilot-by-r4.github.io/Altitude830/es/senderismo-actividades-saint-lary-soulan/)
 
 ## Pages officielles
 
-- [Français](index.html)
-- [English](en/index.html)
-- [Español](es/index.html)
+- [Français](https://locpilot-by-r4.github.io/Altitude830/)
+- [English](https://locpilot-by-r4.github.io/Altitude830/en/)
+- [Español](https://locpilot-by-r4.github.io/Altitude830/es/)

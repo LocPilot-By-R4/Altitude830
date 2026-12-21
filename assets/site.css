@@ -79,7 +79,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .booking-submit:hover, .stay-cta:hover { background: #b94109; }
 .booking-submit { border-radius: 100px; padding: .73em 1.2em; margin-left: clamp(10px, 1.1vw, 22px); font-size: clamp(14px, 1.5vw, 25px); white-space: nowrap; }
 .booking #booking-status:not(:empty), .booking noscript p { margin: 0 2% .65rem; line-height: 1.5; }
-#booking-alternative { display: inline-flex; align-items: center; margin: 0 2% 1rem; gap: .4em; font-weight: 650; text-decoration: underline; }
 .booking-widget { padding: .9rem; width: 100%; }
 .tour { height: clamp(265px, 28vw, 510px); position: relative; isolation: isolate; overflow: hidden; color: white; display: flex; align-items: center; }
 .tour-photo, .tour::after { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; z-index: -2; }
@@ -298,7 +297,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
   .field-body { font-size: 12px; }
   .field-body b { font-size: 13px; }
   .booking-submit { align-self: center; margin-left: 7px; padding: .8em .48em; font-size: clamp(11px,2.9vw,15px); gap: .35em; }
-  .booking #booking-status:not(:empty), #booking-alternative { margin-inline: 1rem; font-size: 14px; }
+  .booking #booking-status:not(:empty) { margin-inline: 1rem; font-size: 14px; }
   .tour { height: clamp(250px,61vw,330px); align-items: flex-start; }
   .tour-copy { margin: 24px 6%; padding-top: 0; }
   .tour-photo { object-position: 50% 58%; }
