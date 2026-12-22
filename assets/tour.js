@@ -424,18 +424,8 @@
     }
     opener?.focus({ preventScroll: true });
   });
-  function sync() {
-    if (location.hash === address) open();
-    else if (dialog.open) close();
-  }
-  for (const link of document.querySelectorAll('a[href$="#visite-360"]')) {
-    if (link.pathname !== location.pathname && !location.pathname.endsWith('/index.html')) continue;
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
-      event.preventDefault();
-      open(link);
-    });
-  }
-  window.addEventListener('hashchange',sync);
-  sync();
+  dialog.addEventListener('tour-open', event => open(event.detail));
+  window.addEventListener('hashchange', () => {
+    if (dialog.open && location.hash !== address) close();
+  });
 })();

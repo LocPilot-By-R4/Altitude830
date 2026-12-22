@@ -39,6 +39,59 @@
     sync();
   }
 
+  function setupTour() {
+    const files = document.getElementById('tour-files')?.content;
+    const dialog = document.getElementById('tour360');
+    if (!files || !dialog || typeof dialog.showModal !== 'function') return;
+    const hash = '#visite-360';
+    const dependencies = new Map();
+    function load(tag, attribute) {
+      if (!dependencies.has(tag)) {
+        const element = document.createElement(tag);
+        if (tag === 'link') element.rel = 'stylesheet';
+        element.setAttribute(attribute, files.querySelector(tag).getAttribute(attribute));
+        dependencies.set(tag, new Promise((resolve, reject) => {
+          element.onload = resolve;
+          element.onerror = () => {
+            element.remove();
+            dependencies.delete(tag);
+            reject();
+          };
+          document.head.append(element);
+        }));
+      }
+      return dependencies.get(tag);
+    }
+    let pending = false;
+    async function launch(trigger) {
+      if (pending || dialog.open) return;
+      pending = true;
+      const link = trigger || document.getElementById('visite-360');
+      link.setAttribute('aria-busy', 'true');
+      try {
+        await Promise.all([load('link','href'), load('script','src')]);
+        if (trigger || location.hash === hash) {
+          dialog.dispatchEvent(new CustomEvent('tour-open', {detail: trigger}));
+        }
+      } catch {
+        document.querySelector('.gallery-link')?.click();
+      } finally {
+        link.removeAttribute('aria-busy');
+        pending = false;
+      }
+    }
+    for (const link of document.querySelectorAll('a[href$="#visite-360"]')) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        launch(link);
+      });
+    }
+    const sync = () => { if (location.hash === hash) launch(); };
+    window.addEventListener('hashchange', sync);
+    sync();
+  }
+
   function setupGallery() {
     const dialog = document.getElementById('gallery');
     if (!dialog || typeof dialog.showModal !== 'function') return;
@@ -133,6 +186,7 @@
     setupMenu();
     setupLanguages();
     setupGallery();
+    setupTour();
     setupDates();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

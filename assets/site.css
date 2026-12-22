@@ -86,6 +86,22 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .tour-copy { margin-left: 4.15%; padding-top: 1.2%; position: relative; z-index: 1; }
 .tour h2 { margin-top: .5em; font-size: clamp(22px, 2.45vw, 44px); line-height: 1.02; text-transform: uppercase; font-weight: 700; }
 .tour-copy p { font-size: clamp(13px, 1.35vw, 24px); margin-top: .65em; }
+/* Keep the original banner and make the whole panorama invitation clickable. */
+.tour .tour-copy { position: static; z-index: auto; }
+.tour-launch {
+  display: flex; width: fit-content; align-items: center; gap: .55em; margin-top: 1.15em;
+  padding: .8em 1.25em; font-weight: 750; line-height: 1.25; border-radius: 99px;
+  background: white; color: var(--ink); text-shadow: none; box-shadow: 0 2px 14px #03223136;
+  font-size: clamp(14px,1.12vw,20px); transition: background .2s, color .2s;
+}
+.tour-launch::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.tour-launch .icon { width: 1.05em; height: 1.05em; color: #be470e; }
+.tour-launch:hover { background: var(--ink); color: white; }
+.tour-launch:hover .icon { color: #ff955e; }
+.tour .gallery-link { position: relative; z-index: 2; padding: 6px 3px; font-weight: 600; text-shadow: 0 1px 5px #000; }
+.tour .orbit { transition: transform .25s; }
+.tour:has(.tour-launch:hover) .orbit { transform: translateY(-4px); }
+a[href$="#visite-360"][aria-busy] { cursor: progress; }
 .gallery-link { display: inline-flex; align-items: center; gap: .5em; font-size: clamp(12px, 1.15vw, 20px); margin-top: .75em; text-decoration: underline; text-underline-offset: .26em; }
 .gallery-link .icon { width: 1.05em; }
 .orbit { position: absolute; width: 36.5%; height: auto; left: 35.6%; bottom: 6%; pointer-events: none; filter: drop-shadow(0 1px 4px #16080440); }
