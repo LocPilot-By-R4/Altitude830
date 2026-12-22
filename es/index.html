@@ -37,7 +37,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=107">
-<link rel="stylesheet" href="../assets/shared.css?v=107">
+<link rel="stylesheet" href="../assets/shared.css?v=109">
 <script defer src="../assets/ui.js?v=107"></script>
 <script defer src="../assets/config.js?v=107"></script>
 <script defer src="../assets/cookies.js?v=107"></script>
@@ -390,6 +390,29 @@
   </aside>
   </section>
 </main>
+<section class="cookie-banner" hidden id="cookie-banner" aria-labelledby="cookie-title" aria-describedby="cookie-text">
+  <div class="cookie-card">
+    <h2 id="cookie-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="icon" aria-hidden="true"><path d="M21.5 12a9.5 9.5 0 1 1-10-9.5A5.2 5.2 0 0 0 16.8 8a4.85 4.85 0 0 0 4.7 4Z"/><circle cx="7.5" cy="10" r=".7"/><circle cx="12" cy="15.5" r=".7"/><circle cx="15.5" cy="12.5" r=".6"/></svg>Cookies</h2>
+    <p id="cookie-text"><span data-analytics-text>Este sitio utiliza cookies técnicas y, con tu consentimiento, cookies de medición de audiencia.</span><span data-no-analytics hidden>La medición de audiencia está desactivada. Este navegador recuerda tu elección por si se activa más adelante.</span></p>
+    <div class="cookie-controls"><div class="cookie-links"><a href="../es/legal/politica-de-cookies/">Política de cookies</a><a href="../es/legal/politica-de-privacidad/">Privacidad</a></div> <div class="cookie-actions">
+      <button id="cookie-reject" data-decision="no" type="button">Rechazar</button>
+      <button id="cookie-accept" data-decision="yes" type="button">Aceptar</button>
+    </div></div>
+  </div>
+</section>
+<dialog id="site-preferences" aria-labelledby="preference-title" aria-describedby="preference-caption">
+  <header>
+    <h2 id="preference-title">Gestionar cookies</h2>
+    <button class="dismiss" type="button" aria-label="Cerrar" autofocus><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+  </header>
+  <p id="preference-caption"><span data-analytics-text>Este sitio utiliza cookies técnicas y, con tu consentimiento, cookies de medición de audiencia.</span><span data-no-analytics hidden>La medición de audiencia está desactivada. Este navegador recuerda tu elección por si se activa más adelante.</span></p>
+  <p data-audience-detail data-active="Con tu permiso, Google Analytics mide las visitas y las páginas consultadas para mejorar el sitio." hidden></p>
+  <div class="cookie-links"><a href="../es/legal/politica-de-cookies/">Política de cookies</a><a href="../es/legal/politica-de-privacidad/">Privacidad</a></div>
+  <div class="cookie-actions">
+      <button id="preference-reject" data-decision="no" type="button">Rechazar</button>
+      <button id="preference-accept" data-decision="yes" type="button">Aceptar</button>
+    </div>
+</dialog>
 <footer class="footer">
   <div class="footer-grid">
     <section class="travel" aria-labelledby="travel-title"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="16" rx="3"/><path d="M4.5 7h15m-15 6h15M7 19v2m10-2v2M8 16h.8m6.4 0h.8"/></svg><h2 id="travel-title">Llegar sin coche</h2><p>Desde la estación de tren de Lannemezan, el autobús liO 963 te lleva hasta el aparcamiento Ardoune, en Saint-Lary-Soulan.</p>
@@ -428,29 +451,6 @@
     <a class="locpilot-credit" lang="fr" href="https://locpilotbyr4.fr/" target="_blank" rel="noopener noreferrer"><strong>Réalisé avec <span class="heart">❤</span> par LocPilot</strong></a>
   </div>
 </footer>
-<section class="cookie-banner" hidden id="cookie-banner" aria-labelledby="cookie-title" aria-describedby="cookie-text">
-  <div class="cookie-card">
-    <h2 id="cookie-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="icon" aria-hidden="true"><path d="M21.5 12a9.5 9.5 0 1 1-10-9.5A5.2 5.2 0 0 0 16.8 8a4.85 4.85 0 0 0 4.7 4Z"/><circle cx="7.5" cy="10" r=".7"/><circle cx="12" cy="15.5" r=".7"/><circle cx="15.5" cy="12.5" r=".6"/></svg>Cookies</h2>
-    <p id="cookie-text"><span data-analytics-text>Este sitio utiliza cookies técnicas y, con tu consentimiento, cookies de medición de audiencia.</span><span data-no-analytics hidden>La medición de audiencia está desactivada. Este navegador recuerda tu elección por si se activa más adelante.</span></p>
-    <div class="cookie-controls"><div class="cookie-links"><a href="../es/legal/politica-de-cookies/">Política de cookies</a><a href="../es/legal/politica-de-privacidad/">Privacidad</a></div> <div class="cookie-actions">
-      <button id="cookie-reject" data-decision="no" type="button">Rechazar</button>
-      <button id="cookie-accept" data-decision="yes" type="button">Aceptar</button>
-    </div></div>
-  </div>
-</section>
-<dialog id="site-preferences" aria-labelledby="preference-title" aria-describedby="preference-caption">
-  <header>
-    <h2 id="preference-title">Gestionar cookies</h2>
-    <button class="dismiss" type="button" aria-label="Cerrar" autofocus><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
-  </header>
-  <p id="preference-caption"><span data-analytics-text>Este sitio utiliza cookies técnicas y, con tu consentimiento, cookies de medición de audiencia.</span><span data-no-analytics hidden>La medición de audiencia está desactivada. Este navegador recuerda tu elección por si se activa más adelante.</span></p>
-  <p data-audience-detail data-active="Con tu permiso, Google Analytics mide las visitas y las páginas consultadas para mejorar el sitio." hidden></p>
-  <div class="cookie-links"><a href="../es/legal/politica-de-cookies/">Política de cookies</a><a href="../es/legal/politica-de-privacidad/">Privacidad</a></div>
-  <div class="cookie-actions">
-      <button id="preference-reject" data-decision="no" type="button">Rechazar</button>
-      <button id="preference-accept" data-decision="yes" type="button">Aceptar</button>
-    </div>
-</dialog>
 
 <dialog id="stay-request" aria-labelledby="request-title" aria-describedby="request-intro">
     <header>

@@ -117,8 +117,10 @@
   .site-directory { grid-template-columns: 1fr; }
   .directory-column { border-top: 1px solid #ffffff30; padding-top: 16px; }
 }
+/* Let the notice scroll above the footer so all links remain reachable. */
 .cookie-banner {
-  position: fixed; inset: auto 16px max(16px,env(safe-area-inset-bottom)) 16px; z-index: 200;
+  position: sticky; bottom: 0; z-index: 200;
+  padding: 16px 16px max(16px,env(safe-area-inset-bottom));
   display: flex; justify-content: center; pointer-events: none; color: var(--ink);
 }
 .cookie-card {
@@ -140,9 +142,8 @@
 }
 .cookie-actions [data-decision="yes"] { color: white; border-color: #b9430b; background: #b9430b; }
 .cookie-actions button:hover, .cookie-actions [data-decision="yes"]:hover { background: var(--deep); border-color: var(--deep); color: white; }
-body:has(.cookie-banner:not([hidden])) { padding-bottom: 220px; }
 @media(max-width: 670px) {
-  .cookie-banner { inset: auto 10px max(10px,env(safe-area-inset-bottom)) 10px; }
+  .cookie-banner { padding: 10px 10px max(10px,env(safe-area-inset-bottom)); }
   .cookie-card { padding: 16px; border-radius: 18px; }
   .cookie-card h2 { font-size: 1.05rem; }
   .cookie-card p { font-size: .88rem; }
@@ -150,7 +151,6 @@ body:has(.cookie-banner:not([hidden])) { padding-bottom: 220px; }
   .cookie-links { font-size: .805rem; }
   .cookie-actions { gap: 8px; }
   .cookie-actions button { padding-inline: .6em; }
-  body:has(.cookie-banner:not([hidden])) { padding-bottom: 285px; }
 }
 :is(#site-preferences, #stay-request) {
   position: fixed; inset: 0; margin: auto; width: min(96vw - 12px, 510px);
