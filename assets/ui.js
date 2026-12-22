@@ -39,6 +39,26 @@
     sync();
   }
 
+  function setupDeferredMedia() {
+    const slots = document.querySelectorAll('[data-defer-media]');
+    if (!slots.length) return;
+    let observer;
+    function show(slot) {
+      if (!slot.isConnected) return;
+      observer?.unobserve(slot);
+      slot.replaceWith(slot.querySelector('template').content);
+    }
+    if (!('IntersectionObserver' in window)) {
+      slots.forEach(show);
+      return;
+    }
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) show(entry.target);
+    }, {rootMargin: '720px 0px'});
+    slots.forEach(slot => observer.observe(slot));
+    window.addEventListener('beforeprint', () => slots.forEach(show), {once: true});
+  }
+
   function setupTour() {
     const files = document.getElementById('tour-files')?.content;
     const dialog = document.getElementById('tour360');
@@ -186,6 +206,7 @@
     setupMenu();
     setupLanguages();
     setupGallery();
+    setupDeferredMedia();
     setupTour();
     setupDates();
   }
