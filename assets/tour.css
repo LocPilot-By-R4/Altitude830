@@ -1,0 +1,119 @@
+/* Keep the original banner and make the whole panorama invitation clickable. */
+.tour .tour-copy { position: static; z-index: auto; }
+.tour-launch {
+  display: flex; width: fit-content; align-items: center; gap: .55em; margin-top: 1.15em;
+  padding: .8em 1.25em; font-weight: 750; line-height: 1.25; border-radius: 99px;
+  background: white; color: var(--ink); text-shadow: none; box-shadow: 0 2px 14px #03223136;
+  font-size: clamp(14px,1.12vw,20px); transition: background .2s, color .2s;
+}
+.tour-launch::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.tour-launch .icon { width: 1.05em; height: 1.05em; color: #be470e; }
+.tour-launch:hover { background: var(--ink); color: white; }
+.tour-launch:hover .icon { color: #ff955e; }
+.tour .gallery-link { position: relative; z-index: 2; padding: 6px 3px; font-weight: 600; text-shadow: 0 1px 5px #000; }
+.tour .orbit { transition: transform .25s; }
+.tour:has(.tour-launch:hover) .orbit { transform: translateY(-4px); }
+html:has(#tour360[open]) { overflow: hidden; }
+#tour360 {
+  padding: 0; margin: auto; border: 0; inset: 0; border-radius: 20px;
+  background: var(--deep); color: white; width: min(94vw,1500px); height: min(92vh,1050px);
+  height: min(92dvh,1050px); max-width: none; max-height: none; overflow: hidden; overscroll-behavior: contain;
+  box-shadow: 0 24px 96px #0006; color-scheme: dark;
+}
+.pano-frame { display: grid; grid-template-rows: minmax(0,1fr) auto; height: 100%; background: var(--deep); }
+#tour360::backdrop { background: #011622e6; }
+.pano-frame:fullscreen { width: 100%; height: 100%; border-radius: 0; }
+#tour360 button { border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#tour360 button:focus-visible { outline: 3px solid #ffab6c; outline-offset: 2px; }
+.pano-stage { position: relative; min-height: 0; overflow: hidden; }
+.pano-surface, .pano-pins { position: absolute; inset: 0; }
+.pano-surface { touch-action: none; cursor: grab; outline: none; }
+.pano-surface:active { cursor: grabbing; }
+.pano-surface canvas { display: block; width: 100%; height: 100%; }
+.pano-top {
+  position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between;
+  align-items: flex-start; gap: 12px; padding: 24px 28px 56px; pointer-events: none;
+  background: linear-gradient(180deg,#00121eae,transparent);
+}
+.pano-heading { text-shadow: 0 1px 6px #0008; }
+.pano-heading div { display: flex; align-items: center; gap: .7em; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+.pano-heading .peaks { width: 42px; height: 16px; }
+.pano-heading div span { font-size: .95em; border-left: 1px solid #fff9; padding-left: .85em; }
+.pano-heading h2 { font-size: clamp(22px,2.1vw,36px); letter-spacing: -.025em; line-height: 1.15; padding-top: 7px; }
+#pano-name { display: inline; }
+.pano-heading small { display: inline-block; font-size: 14px; letter-spacing: .03em; margin-left: .35em; font-weight: 550; white-space: nowrap; }
+.pano-tools { display: flex; gap: 7px; pointer-events: auto; }
+#tour360 [data-do], #tour360 .pano-error a {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 44px; height: 44px; background: #032231cf; border: 1px solid #fff6;
+  border-radius: 50%; color: white; font-size: 14px; transition: background .15s;
+}
+#tour360 [data-do="close"] { background: white; color: var(--ink); margin-left: 6px; }
+#tour360 [data-do="prev"] .icon { transform: rotate(180deg); }
+#tour360 [data-do]:hover, #tour360 .pano-error a:hover { background: #bb440b; color: white; }
+#tour360 [data-do]:disabled { opacity: .55; cursor: default; }
+.pano-pins { pointer-events: none; }
+#tour360 .pano-pin {
+  position: absolute; transform: translate(-50%,-50%); pointer-events: auto;
+  width: 44px; height: 44px; background: #b94007; color: white; border: 2px solid white;
+  border-radius: 50%; box-shadow: 0 0 0 5px #fff5, 0 3px 15px #0005;
+  display: grid; place-items: center;
+}
+#tour360 .pano-pin:hover { background: var(--ink); }
+.pano-pin .icon { transform: rotate(180deg); width: 24px; height: 24px; stroke-width: 2.4; }
+.pano-pin span, .pano-hint, .pano-wait, .pano-error {
+  position: absolute; left: 50%; transform: translateX(-50%); font-size: 14px; white-space: nowrap;
+  font-weight: 600; background: #031f2fe8; color: white; border-radius: 24px; padding: 8px 14px;
+}
+.pano-pin span { top: calc(100% + 10px); font-size: 13px; padding: 6px 12px; }
+.pano-hint { display: flex; gap: 10px; align-items: center; bottom: 20px; pointer-events: none; }
+#pano-keys { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pano-wait, .pano-error { top: 50%; transform: translate(-50%,-50%); padding: 14px 20px; text-align: center; }
+.pano-wait { pointer-events: none; }
+.pano-error { white-space: normal; width: min(90%,375px); }
+#tour360 .pano-error a, #tour360 .pano-error button { border-radius: 25px; padding: 0 16px; width: auto; margin: 12px 4px 0; }
+.pano-rail, .pano-strip { display: flex; align-items: center; justify-content: center; }
+.pano-rail { min-width: 0; gap: 14px; padding: 6px 18px max(6px,env(safe-area-inset-bottom)); background: var(--deep); }
+.pano-strip { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #7494a1 transparent; padding: 8px 6px; gap: 10px; justify-content: flex-start; }
+#tour360 [data-view] {
+  flex: 0 0 clamp(114px,10.5vw,166px); min-width: 0; position: relative; overflow: hidden;
+  border-radius: 10px; border: 2px solid transparent; background: var(--deep);
+  height: clamp(76px,10.6vh,104px); text-align: left;
+}
+#tour360 [data-view][aria-current] { border-color: #ff8a4c; }
+#tour360 [data-view]:hover { border-color: white; }
+.pano-strip img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pano-strip span {
+  position: absolute; inset: auto 0 0; font-size: 13px; font-weight: 660; padding: 23px 8px 7px;
+  background: linear-gradient(transparent,#001420c2 48%,#001420e6); text-shadow: 0 1px 2px #001420; line-height: 1.13;
+}
+@media (max-width: 900px), (max-height: 580px) {
+  #tour360 { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; }
+  .pano-top { padding: 16px; padding-top: max(16px,env(safe-area-inset-top)); }
+  .pano-heading div { font-size: 11px; }
+  .pano-heading .peaks { width: 32px; height: 14px; }
+  .pano-heading small { font-size: 12px; }
+  .pano-rail { gap: 4px; padding-inline: 8px; }
+  .pano-strip { gap: 6px; scrollbar-width: none; }
+  #tour360 [data-view] { flex-basis: 110px; height: 75px; }
+  .pano-strip span { font-size: 12px; padding: 20px 6px 6px; }
+  .pano-hint { font-size: 12px; }
+}
+@media (max-width: 660px) and (min-height: 501px), (max-width: 520px) {
+  .pano-top { bottom: 0; background: linear-gradient(#001825bb,transparent 125px); }
+  .pano-tools { position: absolute; right: 12px; bottom: 14px; gap: 6px; }
+  #tour360 [data-do="close"] { position: fixed; top: max(14px,env(safe-area-inset-top)); right: 12px; }
+  .pano-heading { padding-right: 50px; }
+  .pano-hint { bottom: 72px; white-space: normal; width: max-content; max-width: 94%; }
+  .pano-pin span { font-size: 12px; }
+}
+@media (max-height: 500px) {
+  .pano-top { padding: 10px 14px; }
+  .pano-heading h2 { font-size: 19px; padding-top: 3px; }
+  #tour360 [data-view] { height: 53px; }
+  .pano-strip, .pano-rail { padding-block: 4px; }
+  .pano-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour .orbit, .tour-launch, #tour360 [data-do] { transition: none; }
+}

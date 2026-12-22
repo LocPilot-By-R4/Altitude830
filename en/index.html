@@ -178,6 +178,8 @@
   .stay-facts h3 { margin: 0 0 .16em -33px; }
   .stay-contact { margin-left: calc(5% + 33px); }
 }</style>
+<link rel="stylesheet" href="../assets/tour.css?v=108">
+<script defer src="../assets/tour.js?v=108"></script>
 <script defer src="../assets/weather.js?v=107"></script>
 <script defer src="../assets/booking.js?v=107"></script>
 </head>
@@ -207,7 +209,7 @@
     <div class="hero-copy">
       <p class="hero-tagline"><span>Saint-Lary.</span> <span>The great outdoors.</span></p>
       <h1 id="titre">Your studio for 4 in Saint-Lary-Soulan</h1>
-      <div class="hero-actions"><a class="glass-button" href="#appartement">Visit the apartment</a><a class="glass-button" href="#reservation">Book a stay</a></div>
+      <div class="hero-actions"><a class="glass-button" href="#visite-360" aria-haspopup="dialog">360° tour</a><a class="glass-button" href="#reservation">Book a stay</a></div>
     </div>
     <div class="booking" id="reservation" tabindex="-1">
       <form class="booking-form" id="booking-form" aria-label="Book a stay at Altitude 830">
@@ -238,7 +240,9 @@
   <section class="tour" id="appartement" aria-labelledby="tour-title">
     <img class="tour-photo" src="../media/salon.avif" width="960" height="638" alt="The red sofa bed at Altitude 830 in Saint-Lary-Soulan">
     <div class="tour-copy"><span class="stroke"></span><h2 id="tour-title"><span>Step inside</span> <span>Altitude 830</span></h2>
-    <p>Virtual tour — coming soon</p><a class="gallery-link" data-photo="0" href="../media/salon.avif" data-caption="Living area" data-alt="The red sofa bed at Altitude 830 in Saint-Lary-Soulan" aria-label="See all 5 photos"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> See all 5 photos</a></div>
+    <a class="tour-launch" href="#visite-360" id="visite-360" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8z" fill="currentColor"/></svg> Start the 360° tour</a>
+    <a class="gallery-link" data-photo="0" href="../media/salon.avif" data-caption="Living area" data-alt="The red sofa bed at Altitude 830 in Saint-Lary-Soulan" aria-label="See all 5 photos"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> See all 5 photos</a></div>
+    <noscript><style>.tour-launch,.hero-actions a[href="#visite-360"],.site-directory a[href$="#visite-360"]{display:none}</style></noscript>
     <svg class="orbit" aria-hidden="true" viewBox="0 0 430 170" fill="none"><text x="45" y="134" font-size="154" font-family="Arial, sans-serif" font-weight="400" fill="none" stroke="white" stroke-width="1.15">360°</text><path d="M38 104C-50 150 102 161 215 160c136 0 263-30 184-58" stroke="white" stroke-width="2"/><path d="m213 150 16 10-16 10Z" fill="white"/></svg>
   </section>
 
@@ -412,7 +416,7 @@
       </div>
       <div class="directory-langs"><a href="../" lang="fr" aria-label="FR — Français" >FR</a><a href="../en/" lang="en" aria-label="EN — English" aria-current="page">EN</a><a href="../es/" lang="es" aria-label="ES — Español" >ES</a></div>
     </div>
-    <div class="directory-column"><h2>Your stay</h2><a href="../en/#appartement">The apartment</a><a href="../en/#equipements">Amenities</a><a href="../en/#couchages">Sleeping arrangements</a><a href="../en/#sejour">Practical information</a><a href="../en/#reservation">Book a stay</a></div>
+    <div class="directory-column"><h2>Your stay</h2><a href="../en/#appartement">The apartment</a><a href="../en/#visite-360">360° tour</a><a href="../en/#equipements">Amenities</a><a href="../en/#couchages">Sleeping arrangements</a><a href="../en/#sejour">Practical information</a><a href="../en/#reservation">Book a stay</a></div>
     <div class="directory-column"><h2>Local guide</h2><a href="../en/hikes-activities-saint-lary-soulan/">Things to do</a><a href="../en/skiing-saint-lary-soulan/">Ski in Saint-Lary</a><a href="../en/neouvielle-lakes/">Explore Néouvielle</a><a href="../en/#acces">Location and directions</a><a href="../en/#meteo">Weather in Saint-Lary-Soulan</a><a href="../en/#faq">FAQ</a></div>
     <div class="directory-column"><h2>Practical information</h2>
       <a href="../en/legal/legal-notice/">Legal notice</a><a href="../en/legal/privacy-policy/">Privacy policy</a><a href="../en/legal/cookie-policy/">Cookie policy</a><a href="../en/legal/booking-conditions/">Booking conditions</a>
@@ -464,6 +468,57 @@
       <a href="mailto:contact@locpilotbyr4.fr" id="booking-recipient">contact@locpilotbyr4.fr</a>
       <a href="tel:+33784298202"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l2 5-2.5 2a15 15 0 0 0 6.5 6.5L16 14l5 2v3c0 1.4-1.1 2.4-2.5 2.2A18 18 0 0 1 2.8 5.5C2.6 4.1 3.6 3 5 3Z"/></svg> Call +33 7 84 29 82 02</a>
     </div>
+  </dialog>
+<dialog id="tour360" aria-label="360° tour · Altitude 830" data-full="Full screen" data-exit="Exit full screen">
+    <div class="pano-frame">
+    <div class="pano-stage">
+      <div class="pano-surface" tabindex="0" role="group" aria-labelledby="pano-name" aria-describedby="pano-help pano-keys"><canvas aria-hidden="true"></canvas></div>
+      <div class="pano-pins"></div>
+      <header class="pano-top">
+        <div class="pano-heading">
+          <div><svg class="peaks" aria-hidden="true" viewBox="0 0 75 29" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m2 25 15-13 6 6M16 24 41 2l27 23M54 12l5-3 14 13"/></svg> Altitude 830 <span>360°</span></div>
+          <h2 aria-live="polite"><span id="pano-name"></span> <small id="pano-count"></small></h2>
+        </div>
+        <div class="pano-tools">
+          <button type="button" data-do="minus" title="Zoom out" aria-label="Zoom out"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></button>
+          <button type="button" data-do="plus" title="Zoom in" aria-label="Zoom in"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></button>
+          <button type="button" data-do="reset" title="Reset view" aria-label="Reset view"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7.3M3 4v7h7"/></svg></button>
+          <button type="button" data-do="full" title="Full screen" aria-label="Full screen"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+          <button type="button" data-do="close" title="Close" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+        </div>
+      </header>
+      <div class="pano-hint" id="pano-help"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20m-4-4 4 4-4 4M6 8l-4 4 4 4M12 2v20M8 6l4-4 4 4M8 18l4 4 4-4"/></svg> Drag to look around and follow the arrows</div>
+      <div id="pano-keys">Use the arrow keys to look around and + or − to zoom.</div>
+      <div class="pano-wait" role="status" hidden>Loading view…</div>
+      <div class="pano-error" hidden><p role="alert">This view could not be loaded.</p><button type="button" data-do="retry">Try again</button><a target="_blank" rel="noopener">Open panorama</a></div>
+    </div>
+    <nav class="pano-rail" aria-label="Choose a viewpoint">
+      <button type="button" data-do="prev" title="Previous view" aria-label="Previous view"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button>
+      <div class="pano-strip"><button type="button" data-view="entree" data-yaw="34" data-pitch="-10" data-exits="[[&quot;sejour&quot;,35,-23],[&quot;cuisine&quot;,179,-15],[&quot;passage&quot;,117,-12]]" data-large="../media/360/entree.webp" data-mobile="../media/360/entree-mobile.webp">
+        <img width="256" height="144" alt="" data-thumb="../media/360/entree-mini.webp"><span>Overview</span>
+      </button>
+<button type="button" data-view="cuisine" data-yaw="10" data-pitch="-16" data-exits="[[&quot;entree&quot;,-146,-11]]" data-large="../media/360/cuisine.webp" data-mobile="../media/360/cuisine-mobile.webp">
+        <img width="256" height="144" alt="" data-thumb="../media/360/cuisine-mini.webp"><span>Kitchenette</span>
+      </button>
+<button type="button" data-view="sejour" data-yaw="32" data-pitch="-10" data-exits="[[&quot;coin-nuit&quot;,10,-11],[&quot;passage&quot;,54,-11],[&quot;cuisine&quot;,90,-10]]" data-large="../media/360/sejour.webp" data-mobile="../media/360/sejour-mobile.webp">
+        <img width="256" height="144" alt="" data-thumb="../media/360/sejour-mini.webp"><span>Living area</span>
+      </button>
+<button type="button" data-view="coin-nuit" data-yaw="-5" data-pitch="-8" data-exits="[[&quot;cabine&quot;,-9,-23],[&quot;sejour&quot;,136,-12]]" data-large="../media/360/coin-nuit.webp" data-mobile="../media/360/coin-nuit-mobile.webp">
+        <img width="256" height="144" alt="" data-thumb="../media/360/coin-nuit-mini.webp"><span>Sleeping alcove</span>
+      </button>
+<button type="button" data-view="cabine" data-yaw="-38" data-pitch="-10" data-exits="[[&quot;coin-nuit&quot;,132,-11]]" data-large="../media/360/cabine.webp" data-mobile="../media/360/cabine-mobile.webp">
+        <img width="256" height="144" alt="" data-thumb="../media/360/cabine-mini.webp"><span>Bunk beds</span>
+      </button>
+<button type="button" data-view="passage" data-yaw="18" data-pitch="-14" data-exits="[[&quot;salle-eau&quot;,17,-23],[&quot;sejour&quot;,-144,-15]]" data-large="../media/360/passage.webp" data-mobile="../media/360/passage-mobile.webp">
+        <img width="256" height="144" alt="" data-thumb="../media/360/passage-mini.webp"><span>Bathroom doorway</span>
+      </button>
+<button type="button" data-view="salle-eau" data-yaw="-30" data-pitch="-16" data-exits="[[&quot;passage&quot;,-174,-11]]" data-large="../media/360/salle-eau.webp" data-mobile="../media/360/salle-eau-mobile.webp">
+        <img width="256" height="144" alt="" data-thumb="../media/360/salle-eau-mini.webp"><span>Bathroom</span>
+      </button></div>
+      <button type="button" data-do="next" title="Next view" aria-label="Next view"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button>
+    </nav>
+    </div>
+    <template><button type="button" class="pano-pin"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg><span></span></button><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></svg></template>
   </dialog>
 <dialog id="gallery" class="gallery" aria-labelledby="gallery-title">
   <div class="gallery-inner">
